@@ -1,0 +1,94 @@
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.auth-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-card h2 {
+  color: #ff1493;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.auth-card input, .auth-card select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ff69b4;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.auth-card label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.auth-card label input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.auth-card a {
+  color: #ff1493;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.auth-card a:hover {
+  text-decoration: underline;
+}
+
+.auth-card p {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.admin-link {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+  font-size: 13px;
+}
+
+.admin-login-card {
+  border: 3px solid #ff1493;
+}
+
+.admin-hint {
+  text-align: center;
+  color: #ff1493;
+  font-weight: bold;
+  margin-bottom: 15px;
+  font-size: 12px;
+}
+
+.privacy-label {
+  background: #fff5f7;
+  padding: 10px;
+  border-radius: 6px;
+  border-left: 3px solid #ff1493;
+}
+
+.privacy-label:hover {
+  background: #ffe8f0;
+}

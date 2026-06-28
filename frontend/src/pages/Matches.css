@@ -1,0 +1,302 @@
+.matches-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.matches-container h1 {
+  color: #ff1493;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.matches-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.matches-tabs button {
+  padding: 10px 18px;
+  background: white;
+  color: #ff1493;
+  border: 2px solid #ff69b4;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.matches-tabs button.active {
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+  border-color: #ff1493;
+}
+
+.no-matches {
+  text-align: center;
+  padding: 40px;
+}
+
+.no-matches p {
+  color: #666;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.no-matches a {
+  color: #ff1493;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.matches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.match-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.match-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(255, 20, 147, 0.2);
+}
+
+.match-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.match-info {
+  padding: 15px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.match-info h3 {
+  color: #ff1493;
+  margin: 0 0 5px 0;
+  font-size: 16px;
+}
+
+.match-age {
+  color: #666;
+  font-size: 14px;
+  margin: 3px 0;
+}
+
+.match-location {
+  color: #999;
+  font-size: 13px;
+  margin: 5px 0 0 0;
+}
+
+.chat-link {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+  transition: opacity 0.2s;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: auto;
+}
+
+.chat-link:hover {
+  opacity: 0.9;
+}
+
+.like-back-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: opacity 0.2s;
+  margin-top: auto;
+}
+
+.like-back-btn:hover {
+  opacity: 0.9;
+}
+
+.pending-actions {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  margin-top: auto;
+}
+
+.btn-like, .btn-dislike {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+
+.btn-like {
+  background: #ffccdd;
+}
+
+.btn-dislike {
+  background: #e0e0e0;
+}
+
+.btn-like:hover, .btn-dislike:hover {
+  transform: scale(1.05);
+}
+
+/* Chat Modal */
+.chat-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.chat-modal {
+  background: white;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 600px;
+  height: 80vh;
+  max-height: 700px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.chat-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  background: #f9f9f9;
+}
+
+.match-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.close-btn, .btn-voice-call, .btn-end-match, .btn-report {
+  background: #ff69b4;
+  color: white;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  transition: transform 0.2s;
+}
+
+.close-btn:hover, .btn-voice-call:hover, .btn-end-match:hover, .btn-report:hover {
+  transform: scale(1.1);
+}
+
+.btn-end-match {
+  background: #e74c3c;
+}
+
+.btn-report {
+  background: #f39c12;
+}
+
+.report-form {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.report-form h3 {
+  color: #ff1493;
+  margin-bottom: 10px;
+}
+
+.report-form select, .report-form textarea {
+  padding: 12px;
+  border: 2px solid #ff69b4;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.report-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.form-actions button {
+  flex: 1;
+  padding: 10px;
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: opacity 0.2s;
+}
+
+.form-actions button:last-child {
+  background: #bdc3c7;
+}
+
+.form-actions button:hover {
+  opacity: 0.9;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #ff1493;
+  font-weight: bold;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}

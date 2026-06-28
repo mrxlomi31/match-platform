@@ -1,0 +1,48 @@
+.rules-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.rules-card {
+  border-radius: 12px;
+  background: white;
+  padding: 40px;
+}
+
+.rules-card h1 {
+  color: #ff1493;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.rules-card section {
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.rules-card section:last-of-type {
+  border-bottom: none;
+}
+
+.rules-card h2 {
+  color: #ff69b4;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.rules-card p {
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.accept-notice {
+  background: #fffaf0;
+  border-left: 4px solid #ff1493;
+  padding: 15px;
+  margin-top: 30px;
+  color: #333;
+  font-weight: bold;
+}

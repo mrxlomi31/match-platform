@@ -1,0 +1,103 @@
+.voice-call-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.voice-call-box {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  text-align: center;
+  min-width: 300px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.voice-call-box h3 {
+  color: #ff1493;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.call-status {
+  margin: 20px 0;
+  padding: 15px;
+  background: #f0f0f0;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #2c3e50;
+  font-size: 18px;
+}
+
+.audio-elements {
+  display: none;
+}
+
+.error {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.call-buttons {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+  flex-direction: column;
+}
+
+.btn-start-call, .btn-end-call {
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+.btn-start-call {
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+}
+
+.btn-start-call:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 20, 147, 0.4);
+}
+
+.btn-end-call {
+  background: #e74c3c;
+  color: white;
+}
+
+.btn-end-call:hover {
+  opacity: 0.9;
+}
+
+.btn-close {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: #bdc3c7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.btn-close:hover {
+  background: #95a5a6;
+}

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: match-platform-backend
+    env: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        value: postgresql://user:pass@host/db
+      - key: JWT_SECRET
+        value: your_secret_key
+      - key: NODE_ENV
+        value: production
+
+  - type: static
+    name: match-platform-frontend
+    staticPublishPath: ./frontend/build
+    buildCommand: npm install && npm run build
+    routes:
+      - path: /api
+        destination: http://match-platform-backend:5000

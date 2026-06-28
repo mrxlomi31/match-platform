@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Veritabanı
+  db:
+    image: postgres:15-alpine
+    container_name: match_db
+    environment:
+      POSTGRES_USER: match_user
+      POSTGRES_PASSWORD: secure_password_change_in_prod
+      POSTGRES_DB: match_platform
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U match_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Node.js Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: match_backend
+    environment:
+      DATABASE_URL: postgresql://match_user:secure_password_change_in_prod@db:5432/match_platform
+      JWT_SECRET: your_super_secret_jwt_key_change_in_production
+      PORT: 5000
+      NODE_ENV: development
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    command: npm run dev
+
+  # React Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: match_frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+    environment:
+      REACT_APP_API_URL: http://localhost:5000/api
+      SKIP_PREFLIGHT_CHECK: "true"
+    depends_on:
+      - backend
+    command: npm start
+
+volumes:
+  postgres_data:

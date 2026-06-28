@@ -1,0 +1,139 @@
+.chat-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-box {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.chat-header-info {
+  padding: 15px;
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+  border-bottom: 2px solid #ff1493;
+}
+
+.other-user-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.location {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-left: 8px;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f9f9f9;
+}
+
+.no-messages {
+  text-align: center;
+  color: #ccc;
+  margin: auto;
+  font-size: 18px;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 15px;
+  border-radius: 12px;
+  max-width: 70%;
+  animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message.own {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+}
+
+.message.other {
+  align-self: flex-start;
+  background: #e0e0e0;
+  color: #333;
+}
+
+.message p {
+  margin: 0;
+  word-wrap: break-word;
+}
+
+.message small {
+  font-size: 12px;
+  margin-top: 4px;
+  opacity: 0.7;
+}
+
+.message-form {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+  background: white;
+  border-top: 1px solid #eee;
+}
+
+.message-form input {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #ff69b4;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.message-form input:focus {
+  outline: none;
+  border-color: #ff1493;
+  box-shadow: 0 0 8px rgba(255, 20, 147, 0.3);
+}
+
+.message-form button {
+  padding: 10px 15px;
+  background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.message-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 20, 147, 0.4);
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #ff1493;
+  font-weight: bold;
+}
